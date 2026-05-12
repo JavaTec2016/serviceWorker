@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Service worker</title>
+  </head>
+  <body>
+    <h1>ola mundo</h1>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("/sw.js")
+          .then((registro) => {
+            console.log("servicio prendido en: ", registro.scope);
+          })
+          .catch((err) => {
+            console.error("Trono ppq: ", err);
+          });
+      }
+    </script>
+  </body>
+</html>
